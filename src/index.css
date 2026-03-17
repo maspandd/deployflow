@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  .glassmorphism {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+}
+
+@media print {
+  /* Hide the sidebar and navigation */
+  aside, nav, header {
+    display: none !important;
+  }
+  
+  /* Remove backgrounds and shadows for pure white printing */
+  body, .bg-slate-50, .bg-white {
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  /* Hide scrollbars and margins to fit page */
+  main {
+    overflow: visible !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Make sure the main content takes up full width when sidebar is gone */
+  #printable-summary {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
