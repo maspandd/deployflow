@@ -2,20 +2,23 @@ import express from 'express';
 import cors from 'cors';
 import pg from 'pg';
 import { v4 as uuidv4 } from 'uuid';
+import dotenv from 'dotenv';
+
+dotenv.config();
 
 const { Pool } = pg;
 const app = express();
-const port = 3002;
+const port = process.env.PORT || 3002;
 
 app.use(cors());
 app.use(express.json());
 
 const pool = new Pool({
-  user: 'deploy_user',
-  host: 'localhost',
-  database: 'deployflow',
-  password: 'deploy_password',
-  port: 5433,
+  user: process.env.DB_USER,
+  host: process.env.DB_HOST,
+  database: process.env.DB_NAME,
+  password: process.env.DB_PASSWORD,
+  port: process.env.DB_PORT || 5433,
 });
 
 // Middleware for catching async errors
