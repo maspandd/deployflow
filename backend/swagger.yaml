@@ -1,0 +1,255 @@
+openapi: 3.0.0
+info:
+  title: DeployFlow Backend API
+  version: 1.0.0
+  description: RESTful API for managing Deployment Checklist and Release Documents.
+servers:
+  - url: http://localhost:3002/api
+paths:
+  /users:
+    get:
+      summary: Retrieves a list of all users
+      responses:
+        '200':
+          description: OK
+  /projects:
+    get:
+      summary: Retrieves all projects
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Creates a new drafted project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                requestorId:
+                  type: string
+      responses:
+        '201':
+          description: Created
+  /projects/{id}/status:
+    patch:
+      summary: Updates the status of a project
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                actorId:
+                  type: string
+      responses:
+        '200':
+          description: OK
+  /projects/{id}:
+    delete:
+      summary: Deletes a project
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /release-docs:
+    get:
+      summary: Retrieves all release documents
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Adds a release document to a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                projectId:
+                  type: string
+                purpose:
+                  type: string
+                phase:
+                  type: string
+                objective:
+                  type: string
+      responses:
+        '201':
+          description: Created
+  /release-docs/{id}:
+    delete:
+      summary: Deletes a specific release document
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /checklist-steps:
+    get:
+      summary: Retrieves all checklist steps
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Creates a new checklist step for a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                projectId:
+                  type: string
+                header:
+                  type: string
+                details:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        '201':
+          description: Created
+  /checklist-steps/{id}:
+    patch:
+      summary: Updates checklist step execution configurations
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                completedSteps:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        '200':
+          description: OK
+    delete:
+      summary: Deletes a checklist step
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
+  /checklist-steps/reorder:
+    post:
+      summary: Reorders steps within a project
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                steps:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      id:
+                        type: string
+      responses:
+        '200':
+          description: OK
+  /parameters:
+    get:
+      summary: Retrieves all object parameters
+      responses:
+        '200':
+          description: OK
+    post:
+      summary: Creates a target system object parameter
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                projectId:
+                  type: string
+                name:
+                  type: string
+                description:
+                  type: string
+                type:
+                  type: string
+                path:
+                  type: string
+                value:
+                  type: string
+                isNew:
+                  type: boolean
+      responses:
+        '201':
+          description: Created
+  /parameters/{id}:
+    patch:
+      summary: Records execution results for a specific parameter
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                actualPath:
+                  type: string
+                actualValue:
+                  type: string
+      responses:
+        '200':
+          description: OK
+    delete:
+      summary: Deletes an object parameter
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: OK
